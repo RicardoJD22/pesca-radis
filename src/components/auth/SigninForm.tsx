@@ -1,17 +1,22 @@
 
 import { Flex, TextField, Button } from '@radix-ui/themes';
 import { EnvelopeClosedIcon, LockClosedIcon } from '@radix-ui/react-icons'
-import Link from 'next/link';
+import {useForm, Controller} from 'react-hook-form'
 
 function SigninForm() {
+ 
+  const {control, handleSubmit} = useForm();
+
   return (
     <Flex direction="column" gap="2">
       <label htmlFor="email">Email</label>
       <TextField.Root>
         <TextField.Slot>
+          
             
         </TextField.Slot>
-      </TextField.Root>
+
+     
       <div
         style={{
           display: "flex",
@@ -40,7 +45,8 @@ function SigninForm() {
           }}
         />
         
-      </div>
+      </div> 
+      </TextField.Root>
       <Button>Sign In</Button>
       
     </Flex>
